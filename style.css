@@ -188,3 +188,6 @@ input[type=range].tam { width: 100%; accent-color: var(--kirmizi); }
   .ust h1 { font-size: 21px; }
   .sonuc-dugmeler-kucuk .ana-dugme.kucuk { padding: 8px 10px; }
 }
+.sifre-giris { display: flex; gap: 6px; }
+.sifre-giris input { flex: 1; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--celik3); background: #fff; font-size: 15.5px; outline: none; }
+.sifre-giris input:focus { border-color: var(--kirmizi); }

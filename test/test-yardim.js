@@ -19,3 +19,22 @@ async function dene(id, dosyalar, ayarlar = {}, bekleMs = 50) {
   while (calisiyor && performance.now() - t0 < 30000) await bekle(100);
   return id + (calisiyor ? ' TAKILDI ' : '') + ': ' + ($('#aracUyari').hidden ? sonuclar.map(x => x.ad + ' ' + boyutYaz(x.blob.size) + (x.bilgi ? ' (' + x.bilgi + ')' : '')).join(' | ') + (sonuclar.not ? ' NOT:' + sonuclar.not : '') : 'HATA ' + $('#aracUyari').textContent) + ' ' + Math.round(performance.now() - t0) + 'ms';
 }
+async function ofisHazirla() {
+  // küçük bir Word belgesi (başlık, paragraflar, tablo, sayfa sonu)
+  const p = (t, b) => `<w:p><w:r>${b ? '<w:rPr><w:b/><w:sz w:val="36"/></w:rPr>' : ''}<w:t xml:space="preserve">${t}</w:t></w:r></w:p>`;
+  let govde = p('Türk Çakısı Deneme Belgesi', true);
+  for (let i = 1; i <= 40; i++) govde += p(`${i}. paragraf: Şu çığlık, ğüşıöç ĞÜŞİÖÇ harfleriyle yazılmış uzunca bir cümledir; sayfa taşmasını denemek için birkaç kez tekrarlanır. Lorem ipsum dolor sit amet.`);
+  govde += '<w:tbl><w:tblPr><w:tblBorders><w:top w:val="single" w:sz="4"/><w:bottom w:val="single" w:sz="4"/><w:insideH w:val="single" w:sz="4"/><w:insideV w:val="single" w:sz="4"/><w:left w:val="single" w:sz="4"/><w:right w:val="single" w:sz="4"/></w:tblBorders></w:tblPr>' +
+    [['Ad', 'Şehir', 'Puan'], ['Ayşe', 'İzmir', '95'], ['Çağrı', 'Muğla', '88']].map(r => '<w:tr>' + r.map(c => `<w:tc><w:p><w:r><w:t>${c}</w:t></w:r></w:p></w:tc>`).join('') + '</w:tr>').join('') + '</w:tbl>';
+  govde += '<w:p><w:r><w:br w:type="page"/></w:r></w:p>' + p('İkinci bölüm', true) + p('Sayfa sonundan sonraki yazı.');
+  const blob = await docxYap({ govde: govde + SAYFA_AYAR(1134) });
+  window.testDocx = new File([blob], 'deneme.docx', { type: blob.type });
+  const X = await xlsxYukle();
+  const satirlar = [['Sıra', 'Ad Soyad', 'Şehir', 'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Toplam']];
+  for (let i = 1; i <= 90; i++) satirlar.push([i, 'Kişi ' + i + ' Çağlayan', ['İstanbul', 'Ankara', 'İzmir'][i % 3], ...Array.from({ length: 9 }, (_, j) => (i * 7 + j * 13) % 100), 0]);
+  const k = X.utils.book_new();
+  X.utils.book_append_sheet(k, X.utils.aoa_to_sheet(satirlar), 'Satışlar');
+  X.utils.book_append_sheet(k, X.utils.aoa_to_sheet([['Not'], ['İkinci sekme']]), 'Notlar');
+  window.testXlsx = new File([X.write(k, { type: 'array', bookType: 'xlsx' })], 'tablo.xlsx');
+  return 'ofis hazır';
+}

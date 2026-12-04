@@ -3,11 +3,6 @@
 // Bir araç yapılınca buradan silinip kendi dosyasına taşınır.
 // =============================================================
 [
-  // Aşama 2: Word / Excel
-  { id: 'word-pdf', grup: 'donustur', ikon: '📘', ad: 'Word\'den PDF\'e', kisa: 'DOCX → PDF', girdi: ['word'] },
-  { id: 'pdf-word', grup: 'donustur', ikon: '📝', ad: 'PDF\'ten Word\'e', kisa: 'PDF → DOCX', girdi: ['pdf'] },
-  { id: 'excel-pdf', grup: 'donustur', ikon: '📗', ad: 'Excel\'den PDF\'e', kisa: 'XLSX → PDF', girdi: ['excel'] },
-  { id: 'pdf-sifre', grup: 'pdf', ikon: '🔐', ad: 'PDF şifrele / şifre kaldır', kisa: 'Parola koy ya da aç', girdi: ['pdf'] },
   // Aşama 3: tarayıcı, OCR, QR
   { id: 'tara', grup: 'tarayici', ikon: '📷', ad: 'Belge tara', kisa: 'Kamerayla çek, PDF yap', girdi: ['resim'] },
   { id: 'taranmis', grup: 'tarayici', ikon: '🧾', ad: 'Taranmış görünüm', kisa: 'Fotoğrafı fotokopi gibi yap', girdi: ['resim'] },

@@ -263,6 +263,13 @@ function ayarlariKur(a) {
     } else if (s.tur === 'renk') {
       giris = el('input'); giris.type = 'color'; giris.value = ayar[s.id];
       giris.oninput = () => { ayar[s.id] = giris.value; ayarDegisti(); };
+    } else if (s.tur === 'sifre') {
+      giris = el('div', 'sifre-giris');
+      const r = el('input'); r.type = 'password'; r.autocomplete = 'new-password'; r.value = ayar[s.id] ?? '';
+      r.oninput = () => { ayar[s.id] = r.value; ayarDegisti(); };
+      const g = el('button', 'kucuk-dugme', '👁️'); g.type = 'button'; g.title = 'Göster / gizle';
+      g.onclick = e => { e.preventDefault(); r.type = r.type === 'password' ? 'text' : 'password'; };
+      giris.append(r, g);
     } else {
       giris = el('input'); giris.type = 'text'; giris.value = ayar[s.id] ?? ''; giris.placeholder = s.yer || '';
       giris.oninput = () => { ayar[s.id] = giris.value; ayarDegisti(); };
@@ -282,7 +289,9 @@ function gorunurluk() {
 }
 function ayarDegisti() {
   gorunurluk();
-  try { localStorage.setItem('tc-ayar-' + aktif.id, JSON.stringify(ayar)); } catch { }
+  const saklanacak = {};
+  aktif.secenekler.forEach(s => { if (!s.kaydetme) saklanacak[s.id] = ayar[s.id]; });
+  try { localStorage.setItem('tc-ayar-' + aktif.id, JSON.stringify(saklanacak)); } catch { }
   if (aktif.ayarDegisti) aktif.ayarDegisti(ayar, ctx);
 }
 
@@ -364,6 +373,7 @@ function sonuclariGoster(cikti, girdiler, sure) {
   ul.replaceChildren(...cikti.map(x => sonucSatiri(x)));
   if (cikti.not) ul.append(el('li', 'not-satir', 'ℹ️ ' + cikti.not));
   $('#hepsiZip').hidden = cikti.length < 2;
+  if (!cikti.length) $('#sonucOzet').textContent = '';
   kart.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 function sonucSatiri(x) {
