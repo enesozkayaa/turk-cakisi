@@ -12,3 +12,5 @@ Türk Çakısı'nın kullandığı açık kaynak kütüphaneler (dosyalar npm'de
 - Tesseract dil verisi tur/eng 4.0.0_best_int (Apache-2.0) — https://github.com/tesseract-ocr/tessdata — Türkçe/İngilizce tanıma
 - qrcode-generator 2.0.4 (MIT) — https://github.com/kazuhikoarase/qrcode-generator — QR kod oluşturma
 - jsQR 1.4.0 (Apache-2.0) — https://github.com/cozmo/jsQR — QR kod okuma
+- mediabunny 1.66.5 + @mediabunny/mp3-encoder 1.66.5 (MPL-2.0) — https://github.com/Vanilagy/mediabunny — ses/video dönüştürme (lib/medya). Değişiklik: mp3-encoder.min.mjs içindeki "mediabunny" içe aktarma yolu "./mediabunny.min.mjs" yapıldı.
+- turkish-deasciifier 1.0.0 (ISC) — https://github.com/ustunozgur/turkish-deasciifier — Deniz Yuret'in Türkçe karakter düzelticisi. Değişiklik: son satırdaki module.exports tarayıcıda hata vermesin diye koşula bağlandı.
