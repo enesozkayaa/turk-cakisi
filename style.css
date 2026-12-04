@@ -271,3 +271,7 @@ a.kucuk-dugme { text-decoration: none; color: inherit; }
 /* Video */
 .video-onizleme { width: 100%; max-height: 360px; border-radius: 12px; background: #000; display: block; }
 .kes-satir { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Teknik çizim / 3D */
+.cizim-onizleme { display: grid; place-items: center; min-height: 120px; background: var(--celik1); border-radius: 12px; padding: 10px; }
+.cizim-tuval { max-width: 100%; height: auto; display: block; background: #fff; box-shadow: 0 2px 10px #0003; }
