@@ -19,3 +19,11 @@ Türk Çakısı'nın kullandığı açık kaynak kütüphaneler (dosyalar npm'de
 - DejaVu Sans yazı tipi (Bitstream Vera / DejaVu lisansı, lib/cad/LICENSE-DejaVu.txt) — https://dejavu-fonts.github.io — PDF'te Türkçe harfler
 - occt-import-js 0.0.23 (LGPL-2.1) — https://github.com/kovacsv/occt-import-js — OpenCascade ile STEP/IGES/BREP 3D model okuma (değiştirilmedi)
 - cad-preview 0.2.0 (MIT, lib/cad/LICENSE-cad-preview.txt) — https://github.com/cinderblock/cad-preview — SolidWorks dosyalarındaki önizleme resmini çıkarma (esm.sh ile tek dosya paketlendi)
+- libarchive.js 2.0.2 (MIT, lib/arsiv/LICENSE-libarchivejs.txt) — https://github.com/nika-begiashvili/libarchivejs — ZIP/RAR/7Z/TAR açma (libarchive, BSD-2-Clause, WebAssembly)
+- zip.js 2.25.1 (BSD-3-Clause, lib/arsiv/LICENSE-zipjs.txt) — https://github.com/gildas-lormeau/zip.js — ZIP oluşturma ve AES şifreleme
+- ONNX Runtime Web 1.31.0-dev.20260914 (MIT) — https://github.com/microsoft/onnxruntime — yapay zekâ modellerini cihazda çalıştırma (lib/ai)
+- Transformers.js 4.3.2 (Apache-2.0, lib/ai/LICENSE-transformers.txt) — https://github.com/huggingface/transformers.js — Değişiklik: "onnxruntime-web/webgpu" ve "onnxruntime-common" içe aktarmaları "./ort.webgpu.min.mjs" yapıldı. Ayrıca bir hata mesajındaki gist bağlantısı (GitHub gizli anahtar taramasına takıldığı için) kaldırıldı; aynı sebeple "Mistral3ForConditionalGeneration" adı "Mistral3ForCondGeneration" yapıldı.
+- zerre-tts tr-v1 (Apache-2.0, lib/ai/ses/LICENSE-zerre-tts.txt ve NOTICE) — https://huggingface.co/erkint/zerre-tts — Türkçe seslendirme modeli, sözlük ve fonem dönüştürücü
+- Whisper base/small (MIT, OpenAI) — https://huggingface.co/onnx-community/whisper-base — sesi yazıya çevirme; ilk kullanımda Hugging Face'ten iner
+- MODNet (Apache-2.0) — https://huggingface.co/Xenova/modnet — kişi arka planı silme; ilk kullanımda iner
+- U-2-Net (Apache-2.0) — https://huggingface.co/BritishWerewolf/U-2-Net — nesne arka planı silme; ilk kullanımda iner

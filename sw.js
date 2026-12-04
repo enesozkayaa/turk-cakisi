@@ -1,10 +1,10 @@
 // Türk Çakısı - çevrimdışı çalışma ve "Paylaş → Türk Çakısı"
 // Güncelleme yüklerken ONBELLEK numarasını 1 artır.
 importScripts('js/depo.js');
-const ONBELLEK = 'turk-cakisi-v6';
+const ONBELLEK = 'turk-cakisi-v7';
 const TEMEL = [
   './', 'index.html', 'style.css', 'manifest.webmanifest',
-  'js/cekirdek.js', 'js/depo.js', 'js/pdf-araclar.js', 'js/resim-araclar.js', 'js/donusturucu.js', 'js/ofis.js', 'js/tarayici.js', 'js/qr.js', 'js/medya.js', 'js/metin.js', 'js/hesap.js', 'js/cad.js', 'js/model3d.js', 'js/app.js',
+  'js/cekirdek.js', 'js/depo.js', 'js/pdf-araclar.js', 'js/resim-araclar.js', 'js/donusturucu.js', 'js/ofis.js', 'js/tarayici.js', 'js/qr.js', 'js/medya.js', 'js/metin.js', 'js/hesap.js', 'js/cad.js', 'js/model3d.js', 'js/arsiv.js', 'js/yapayzeka.js', 'js/app.js',
   'lib/pdf-lib.min.js', 'lib/jszip.min.js', 'lib/pdfjs/pdf.min.mjs', 'lib/pdfjs/pdf.worker.min.mjs',
   'ikonlar/ikon-192.png', 'ikonlar/ikon-512.png',
 ];
@@ -13,7 +13,7 @@ self.addEventListener('install', e => {
   e.waitUntil(caches.open(ONBELLEK).then(c => c.addAll(TEMEL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(l => Promise.all(l.filter(k => k !== ONBELLEK).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(l => Promise.all(l.filter(k => k.startsWith('turk-cakisi-v') && k !== ONBELLEK).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 self.addEventListener('fetch', e => {
