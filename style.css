@@ -191,3 +191,31 @@ input[type=range].tam { width: 100%; accent-color: var(--kirmizi); }
 .sifre-giris { display: flex; gap: 6px; }
 .sifre-giris input { flex: 1; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--celik3); background: #fff; font-size: 15.5px; outline: none; }
 .sifre-giris input:focus { border-color: var(--kirmizi); }
+
+/* Belge tarayıcı */
+.kamera-dugme { text-align: center; cursor: pointer; margin: 0 0 10px; }
+.tara-izgara { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-top: 8px; }
+.tara-kart { border: 1.5px solid var(--celik3); border-radius: 14px; background: var(--celik1); padding: 8px; }
+.tara-sahne { position: relative; touch-action: none; user-select: none; margin: 14px; }
+.tara-sahne canvas { width: 100%; display: block; border-radius: 4px; }
+.tara-cizgi { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.tara-cizgi polygon { fill: #e30a1722; stroke: var(--kirmizi); stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.tara-tutamak { position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; background: #fffc; border: 3px solid var(--kirmizi); box-shadow: 0 1px 4px #0006; cursor: grab; touch-action: none; }
+.tara-tutamak.tutuldu { transform: scale(1.3); background: #fff; }
+.tara-alt { display: flex; gap: 6px; align-items: center; }
+.tara-alt b { flex: 1; font-size: 14px; }
+
+/* QR */
+.qr-onizleme { display: grid; place-items: center; min-height: 220px; }
+.qr-resim { width: min(280px, 80vw); height: auto; border-radius: 10px; box-shadow: 0 2px 10px #0002; image-rendering: pixelated; }
+.qr-bos { font-size: 80px; opacity: .3; }
+.qr-kamera { position: relative; max-width: 480px; margin: 0 auto 10px; border-radius: 14px; overflow: hidden; background: #000; }
+.qr-kamera video { width: 100%; display: block; }
+.qr-nisan { position: absolute; inset: 18%; border: 3px solid #fffd; border-radius: 16px; box-shadow: 0 0 0 9999px #0005; }
+.qr-sonuclar { display: flex; flex-direction: column; gap: 10px; }
+.qr-sonuc { border: 1.5px solid #9fd3b2; background: #f4fbf6; border-radius: 14px; padding: 10px 12px; font-size: 14.5px; }
+.qr-satir { display: flex; gap: 8px; padding: 3px 0; }
+.qr-satir span { color: var(--soluk); min-width: 70px; }
+.qr-satir b { word-break: break-all; }
+.qr-yazi { white-space: pre-wrap; word-break: break-word; margin: 6px 0; font: inherit; font-weight: 600; }
+a.kucuk-dugme { text-decoration: none; color: inherit; }

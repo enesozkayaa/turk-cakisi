@@ -3,12 +3,6 @@
 // Bir araç yapılınca buradan silinip kendi dosyasına taşınır.
 // =============================================================
 [
-  // Aşama 3: tarayıcı, OCR, QR
-  { id: 'tara', grup: 'tarayici', ikon: '📷', ad: 'Belge tara', kisa: 'Kamerayla çek, PDF yap', girdi: ['resim'] },
-  { id: 'taranmis', grup: 'tarayici', ikon: '🧾', ad: 'Taranmış görünüm', kisa: 'Fotoğrafı fotokopi gibi yap', girdi: ['resim'] },
-  { id: 'ocr', grup: 'tarayici', ikon: '🔍', ad: 'Fotoğraftaki yazıyı oku (OCR)', kisa: 'Resimden metne, Türkçe', girdi: ['resim', 'pdf'] },
-  { id: 'qr-yap', grup: 'qr', ikon: '🔳', ad: 'QR kod oluştur', kisa: 'Link, Wi-Fi, kartvizit', girdi: [] },
-  { id: 'qr-oku', grup: 'qr', ikon: '📲', ad: 'QR kod oku', kisa: 'Kamerayla ya da resimden', girdi: ['resim'] },
   // Aşama 4: ses/video, metin, hesap
   { id: 'video-ses', grup: 'medya', ikon: '🎵', ad: 'Videodan sesi çıkar', kisa: 'MP4 → MP3', girdi: ['video'] },
   { id: 'video-kirp', grup: 'medya', ikon: '🎞️', ad: 'Video kırp / küçült', kisa: 'Kes, sıkıştır', girdi: ['video'] },

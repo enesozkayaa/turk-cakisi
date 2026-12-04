@@ -129,6 +129,7 @@ $('#gecmisSil').onclick = async () => { if (confirm('Son işlemler listesi silin
 // =============================================================
 function anaSayfa() {
   $('#e-arac').hidden = true; $('#e-ana').hidden = false;
+  if (ctx.kapat) ctx.kapat(); // açık kamera vb.
   aktif = null; ctx = {};
   gecmisCiz();
 }
@@ -136,6 +137,7 @@ $('#geri').onclick = () => { if (location.hash) history.back(); else anaSayfa();
 window.addEventListener('popstate', () => { if (!location.hash) anaSayfa(); else { const a = ARACLAR.find(x => '#' + x.id === location.hash); if (a && a !== aktif) aracAc(a, [], true); } });
 
 function aracAc(a, dosyalar = [], gecmistenGeldi) {
+  if (ctx.kapat) ctx.kapat();
   aktif = a; ctx = {}; sonuclar = [];
   if (!gecmistenGeldi) history.pushState(null, '', '#' + a.id);
   $('#e-ana').hidden = true; $('#e-arac').hidden = false;
@@ -145,6 +147,7 @@ function aracAc(a, dosyalar = [], gecmistenGeldi) {
   $('#aracAciklama').textContent = a.aciklama;
   $('#sonucKart').hidden = true; $('#aracUyari').hidden = true; $('#ilerleme').hidden = true;
   $('#calistir').textContent = a.dugme || 'Başlat';
+  $('#calistir').hidden = !!a.dugmeYok;
   $('#dosyaKart').hidden = a.mod === 'yok';
   $('#aracDosyaEkle').multiple = a.enCok > 1;
   $('#aracDosyaEkle').accept = kabul(a);
@@ -389,6 +392,12 @@ function sonucSatiri(x) {
   const indir = el('button', 'ana-dugme kucuk', '⬇️ İndir');
   indir.onclick = () => indirBlob(x.blob, x.ad);
   d.append(indir);
+  if (x.metin != null) {
+    const k = el('button', 'kucuk-dugme', '📋');
+    k.title = 'Yazıyı kopyala';
+    k.onclick = () => panoya(x.metin);
+    d.append(k);
+  }
   const f = new File([x.blob], x.ad, { type: x.blob.type });
   if (navigator.canShare && navigator.canShare({ files: [f] })) {
     const p = el('button', 'kucuk-dugme', '📤');
