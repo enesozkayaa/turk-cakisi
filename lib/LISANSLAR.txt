@@ -1,0 +1,6 @@
+Türk Çakısı'nın kullandığı açık kaynak kütüphaneler (dosyalar npm'den, değiştirilmeden alındı):
+
+- pdf-lib 1.17.1 (MIT) — https://github.com/Hopding/pdf-lib — PDF oluşturma/düzenleme
+- pdf.js (pdfjs-dist 4.10.38, Apache-2.0) — https://github.com/mozilla/pdf.js — PDF okuma/çizme (lib/pdfjs, cmaps, standard_fonts)
+- JSZip 3.10.1 (MIT veya GPLv3, MIT seçildi) — https://github.com/Stuk/jszip — ZIP oluşturma
+- heic2any 0.0.4 (MIT) — https://github.com/alexcorvi/heic2any — iPhone HEIC fotoğraflarını açma

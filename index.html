@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Türk Çakısı</title>
+  <meta name="description" content="PDF birleştir, böl, sıkıştır; resim küçült, dönüştür, filigran ekle; hepsi cihazında, dosyan hiçbir yere gönderilmez.">
+  <meta name="theme-color" content="#b3101f">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="ikonlar/ikon-192.png">
+  <link rel="apple-touch-icon" href="ikonlar/ikon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="ust">
+    <img src="ikonlar/ikon-192.png" alt="" class="logo">
+    <div>
+      <h1>Türk Çakısı</h1>
+      <p>Dosyan için her şey tek yerde. 🔒 Dosyan cihazından çıkmaz.</p>
+    </div>
+  </header>
+
+  <!-- ================= ANA ================= -->
+  <main id="e-ana" class="ekran">
+    <label id="birak" class="birak">
+      <input type="file" id="dosyaSec" multiple hidden>
+      <span class="birak-ikon">📂</span>
+      <b>Dosya seç ya da buraya bırak</b>
+      <small>PDF, resim (JPG, PNG, HEIC…), Word, Excel… Birden çok dosya seçebilirsin.</small>
+    </label>
+
+    <section id="secimKutu" class="kart" hidden>
+      <div class="kart-ust">
+        <b id="secimBaslik"></b>
+        <button id="secimTemizle" class="kucuk-dugme" aria-label="Seçimi temizle">✕ Temizle</button>
+      </div>
+      <ul id="secimListe" class="dosya-cipler"></ul>
+      <h3>Ne yapmak istersin?</h3>
+      <div id="uygunAraclar" class="arac-izgara"></div>
+    </section>
+
+    <div class="arama">
+      <input type="search" id="ara" placeholder="🔍 Araç ara: birleştir, küçült, jpg, filigran…" autocomplete="off">
+    </div>
+    <div id="gruplar"></div>
+
+    <section id="gecmisKutu" class="kart" hidden>
+      <div class="kart-ust"><b>🕘 Son işlemler</b><button id="gecmisSil" class="kucuk-dugme">Temizle</button></div>
+      <ul id="gecmisListe" class="sonuc-liste"></ul>
+      <p class="not">Son 20 sonuç yalnızca bu cihazda saklanır.</p>
+    </section>
+
+    <p class="not orta alt-not">🔒 Tüm işlemler bu cihazda yapılır, dosyaların hiçbir sunucuya yüklenmez. İnternetsiz de çalışır.</p>
+  </main>
+
+  <!-- ================= ARAÇ ================= -->
+  <main id="e-arac" class="ekran" hidden>
+    <header class="arac-ust">
+      <button class="geri" id="geri" aria-label="Geri">←</button>
+      <span id="aracIkon" class="arac-ikon-buyuk"></span>
+      <div>
+        <h2 id="aracAd"></h2>
+        <p id="aracAciklama"></p>
+      </div>
+    </header>
+
+    <section class="kart" id="dosyaKart">
+      <div class="kart-ust">
+        <b id="dosyaBaslik">Dosyalar</b>
+        <label class="kucuk-dugme">+ Dosya ekle<input type="file" id="aracDosyaEkle" multiple hidden></label>
+      </div>
+      <ul id="aracDosyalar" class="dosya-liste"></ul>
+      <label id="aracBos" class="birak kucuk" hidden>
+        <span class="birak-ikon">📂</span>
+        <b>Dosya seç ya da buraya bırak</b>
+        <small id="aracBosNot"></small>
+      </label>
+    </section>
+
+    <section class="kart" id="ozelKart" hidden></section>
+    <section class="kart" id="ayarKart" hidden>
+      <b class="kart-baslik">⚙️ Ayarlar</b>
+      <div id="ayarlar"></div>
+    </section>
+
+    <p id="aracUyari" class="uyari-yazi" hidden></p>
+    <button id="calistir" class="ana-dugme">Başlat</button>
+    <div id="ilerleme" class="ilerleme" hidden><div class="cubuk"><i></i></div><span></span></div>
+
+    <section id="sonucKart" class="kart sonuc" hidden>
+      <div class="kart-ust"><b>✅ Hazır</b><span id="sonucOzet" class="not"></span></div>
+      <ul id="sonucListe" class="sonuc-liste"></ul>
+      <div class="sonuc-dugmeler">
+        <button id="hepsiZip" class="ikinci" hidden>🗜️ Hepsini ZIP olarak indir</button>
+        <button id="baskaArac" class="ikinci">🧰 Sonuçla başka işlem yap</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="bildiri" hidden></div>
+
+  <script src="js/cekirdek.js"></script>
+  <script src="js/depo.js"></script>
+  <script src="js/pdf-araclar.js"></script>
+  <script src="js/resim-araclar.js"></script>
+  <script src="js/donusturucu.js"></script>
+  <script src="js/yakinda.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

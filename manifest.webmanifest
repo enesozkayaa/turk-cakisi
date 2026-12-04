@@ -1,0 +1,27 @@
+{
+  "name": "Türk Çakısı",
+  "short_name": "Türk Çakısı",
+  "description": "PDF ve resim araçları: birleştir, böl, sıkıştır, dönüştür, imzala, filigran ekle. Dosyan cihazından çıkmaz.",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef1f4",
+  "theme_color": "#b3101f",
+  "icons": [
+    { "src": "ikonlar/ikon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "ikonlar/ikon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "ikonlar/ikon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "share_target": {
+    "action": "./paylas",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "baslik",
+      "files": [
+        { "name": "dosyalar", "accept": ["application/pdf", ".pdf", "image/*", ".heic", ".heif", ".doc", ".docx", ".xls", ".xlsx", "video/*", "audio/*", "text/*"] }
+      ]
+    }
+  }
+}
