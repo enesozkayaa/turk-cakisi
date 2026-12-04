@@ -1,7 +1,7 @@
 // Türk Çakısı - çevrimdışı çalışma ve "Paylaş → Türk Çakısı"
 // Güncelleme yüklerken ONBELLEK numarasını 1 artır.
 importScripts('js/depo.js');
-const ONBELLEK = 'turk-cakisi-v1';
+const ONBELLEK = 'turk-cakisi-v2';
 const TEMEL = [
   './', 'index.html', 'style.css', 'manifest.webmanifest',
   'js/cekirdek.js', 'js/depo.js', 'js/pdf-araclar.js', 'js/resim-araclar.js', 'js/donusturucu.js', 'js/yakinda.js', 'js/app.js',
@@ -10,7 +10,7 @@ const TEMEL = [
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(ONBELLEK).then(c => c.addAll(TEMEL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(ONBELLEK).then(c => c.addAll(TEMEL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(l => Promise.all(l.filter(k => k !== ONBELLEK).map(k => caches.delete(k)))).then(() => self.clients.claim()));

@@ -85,7 +85,8 @@ birakmaAlani($('#birak'), secimYap);
 function birakmaAlani(alan, f) {
   alan.addEventListener('dragover', e => { e.preventDefault(); alan.classList.add('ustunde'); });
   alan.addEventListener('dragleave', () => alan.classList.remove('ustunde'));
-  alan.addEventListener('drop', e => { e.preventDefault(); alan.classList.remove('ustunde'); if (e.dataTransfer.files.length) f(e.dataTransfer.files); });
+  // stopPropagation: aşağıdaki sayfa geneli bırakma da çalışıp dosyayı ikinci kez eklemesin
+  alan.addEventListener('drop', e => { e.preventDefault(); e.stopPropagation(); alan.classList.remove('ustunde'); if (e.dataTransfer.files.length) f(e.dataTransfer.files); });
 }
 // Sayfanın herhangi bir yerine bırakılan dosya
 document.addEventListener('dragover', e => e.preventDefault());
@@ -435,4 +436,5 @@ gecmisCiz();
   }
   if (location.hash) { const a = ARACLAR.find(x => '#' + x.id === location.hash); if (a && !a.yakinda) aracAc(a, [], true); else history.replaceState(null, '', location.pathname); }
 })();
-if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => { });
+// Bilgisayardaki denemede (localhost) önbellek eski dosyayı göstermesin diye servis çalışanı yok
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
