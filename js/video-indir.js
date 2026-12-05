@@ -51,8 +51,12 @@ function videoBulucu() {
   }
   function boyutYaz(n) { return n > 1e9 ? (n / 1e9).toFixed(2) + ' GB' : (n / 1e6).toFixed(0) + ' MB'; }
   function dosyaAdi(u) {
-    var t = (document.title || 'video').replace(/[\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60) || 'video';
-    var uz = (u.split('?')[0].match(/\.(mp4|webm|m4v|mov|mkv)$/i) || ['.mp4'])[0];
+    var kok = decodeURIComponent(u.split('?')[0].split('/').pop() || 'video');
+    var uz = (kok.match(/\.(mp4|webm|m4v|mov|mkv)$/i) || ['.mp4'])[0];
+    var t = (document.title || '').replace(/[\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (!t || /^[\w.-]+\.[a-z]{2,}$/i.test(t) || t.indexOf(location.hostname) >= 0) {
+      t = kok.replace(/\.(mp4|webm|m4v|mov|mkv)$/i, '').replace(/[\\/:*?"<>|]+/g, ' ') || 'video';
+    }
     return t + uz;
   }
 
