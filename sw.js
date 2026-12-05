@@ -1,10 +1,10 @@
 // Türk Çakısı - çevrimdışı çalışma ve "Paylaş → Türk Çakısı"
 // Güncelleme yüklerken ONBELLEK numarasını 1 artır.
 importScripts('js/depo.js');
-const ONBELLEK = 'turk-cakisi-v9';
+const ONBELLEK = 'turk-cakisi-v10';
 const TEMEL = [
   './', 'index.html', 'style.css', 'manifest.webmanifest',
-  'js/cekirdek.js', 'js/depo.js', 'js/pdf-araclar.js', 'js/resim-araclar.js', 'js/donusturucu.js', 'js/ofis.js', 'js/tarayici.js', 'js/qr.js', 'js/medya.js', 'js/metin.js', 'js/hesap.js', 'js/cad.js', 'js/model3d.js', 'js/pdf-temizle.js', 'js/arsiv.js', 'js/yapayzeka.js', 'js/cevirmen.js', 'js/app.js',
+  'js/cekirdek.js', 'js/depo.js', 'js/pdf-araclar.js', 'js/resim-araclar.js', 'js/donusturucu.js', 'js/ofis.js', 'js/tarayici.js', 'js/qr.js', 'js/medya.js', 'js/metin.js', 'js/hesap.js', 'js/cad.js', 'js/model3d.js', 'js/pdf-temizle.js', 'js/arsiv.js', 'js/yapayzeka.js', 'js/cevirmen.js', 'js/video-indir.js', 'js/app.js',
   'lib/pdf-lib.min.js', 'lib/jszip.min.js', 'lib/pdfjs/pdf.min.mjs', 'lib/pdfjs/pdf.worker.min.mjs',
   'ikonlar/ikon-192.png', 'ikonlar/ikon-512.png',
 ];

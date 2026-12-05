@@ -308,3 +308,9 @@ a.kucuk-dugme { text-decoration: none; color: inherit; }
 .buyuk-metin { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 700; line-height: 1.25; color: #111; overflow: hidden; word-break: break-word; }
 .buyuk-alt { display: flex; gap: 8px; align-items: center; justify-content: flex-end; flex-wrap: wrap; }
 .buyuk-alt span { margin-right: auto; color: var(--soluk); }
+
+/* Video indir */
+.kutu-bolum { background: var(--kart, #fff); border: 1px solid #0000001a; border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; }
+.kutu-bolum h3 { margin: 0 0 8px; font-size: 15px; }
+.kutu-bolum .not { margin-top: 8px; }
+.metin-giris { font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid #0000002a; box-sizing: border-box; }
