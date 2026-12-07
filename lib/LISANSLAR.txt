@@ -28,3 +28,4 @@ Türk Çakısı'nın kullandığı açık kaynak kütüphaneler (dosyalar npm'de
 - MODNet (Apache-2.0) — https://huggingface.co/Xenova/modnet — kişi arka planı silme; ilk kullanımda iner
 - U-2-Net (Apache-2.0) — https://huggingface.co/BritishWerewolf/U-2-Net — nesne arka planı silme; ilk kullanımda iner
 - M2M-100 418M (MIT, Facebook AI; ONNX: Xenova/m2m100_418M) — https://huggingface.co/facebook/m2m100_418M — cihazda çeviri modeli; tarayıcının kendi çevirmeni yoksa ilk kullanımda iner
+- Yazı tipleri: Anton, Bangers, Baloo 2, Caveat, Lobster, Luckiest Guy, Pacifico (SIL Open Font License 1.1, Google Fonts) — https://fonts.google.com — lib/yazi, sticker yazıları
